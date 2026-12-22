@@ -99,3 +99,10 @@ body.compact { width: 100%; }
 .compact .atlas { margin: 0; padding: 4px; }
 .compact .plot { max-width: 17rem; }
 .compact .chart, .compact .card { padding: 1rem; }
+/* Keep the deck's height stable, but paint only the selected note in the embed. */
+.compact .enhanced .card { box-shadow: none; transform: none; transition: none; animation: none; }
+.compact .card[aria-hidden="true"] { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .compact .card[aria-hidden="false"] .note { animation: reveal-note .18s ease-out; }
+  @keyframes reveal-note { from { opacity: .4; transform: translateY(3px); } }
+}
