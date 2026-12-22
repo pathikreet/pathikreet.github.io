@@ -47,7 +47,7 @@
 
     plot.addEventListener('pointerdown', event => {
       // Only grab empty space: node taps, focus and selection remain native.
-      if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+      if (!event.isPrimary || event.button !== 0 || event.target.closest('.node')) return;
       drag = { id: event.pointerId, x: event.clientX, start: longitude };
       plot.setPointerCapture(event.pointerId);
       plot.classList.add('orbit-dragging');
@@ -59,7 +59,7 @@
         longitude = drag.start - (event.clientX - drag.x) * Math.PI / plot.clientWidth;
       } else {
         if (drag || motion.matches || event.pointerType === 'touch' || event.buttons ||
-            event.target.closest('button')) return;
+            event.target.closest('.node')) return;
         const box = plot.getBoundingClientRect();
         aimX = clamp(2 * (event.clientX - box.left) / box.width - 1);
         aimY = clamp(2 * (event.clientY - box.top) / box.height - 1);
@@ -75,7 +75,7 @@
       resetAim();
     });
     plot.addEventListener('pointerleave', () => { if (!drag) resetAim(); });
-    motion.addEventListener('change', resetAim);
+    if (motion.addEventListener) motion.addEventListener('change', resetAim);
     project();
   };
 })();

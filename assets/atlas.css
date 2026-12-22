@@ -74,7 +74,7 @@ h1 span { color: var(--accent); }
 .deck-nav { justify-content: flex-end; font-size: .9rem; }
 .deck-nav button:hover { background: #d9e1d4; }
 @media (min-width: 42rem) {
-  .atlas.enhanced { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .atlas { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 }
 @media (max-width: 41.99rem) {
   .intro { margin: 1rem 0; }
@@ -86,4 +86,14 @@ h1 span { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) {
   .enhanced .card { transition: none; animation: none; }
+}
+
+/* Build-time nodes are selectable even if neither script loads. */
+.node { display: grid; place-items: center; cursor: pointer; }
+.node input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.node:focus-within { outline: 3px solid #ffbf80; outline-offset: 2px; }
+.node:has(:checked) { background: #ffbf80; color: #241909; }
+.plot:not(.atlas-orbit) .node {
+  left: calc(50% + 35% * sin(var(--angle)));
+  top: calc(50% - 36% * cos(var(--angle)));
 }

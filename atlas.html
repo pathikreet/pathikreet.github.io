@@ -9,10 +9,18 @@ permalink: /atlas/
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skill Atlas · {{ site.name | escape }}</title>
-  <link rel="stylesheet" href="{{ '/assets/atlas.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/atlas-orbit.css' | relative_url }}">
-  <script defer src="{{ '/assets/js/atlas-orbit.js' | relative_url }}"></script>
-  <script defer src="{{ '/assets/js/atlas.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/atlas.css' | relative_url }}?v={{ site.time | date: "%s" }}">
+  <link rel="stylesheet" href="{{ '/assets/atlas-orbit.css' | relative_url }}?v={{ site.time | date: "%s" }}">
+  <style>
+    /* Native radio selection works before (or without) the carousel scripts. */
+    @supports selector(:has(*)) {
+      {% for skill in site.data.skills %}
+      .atlas:not(.enhanced):has(#pick-{{ forloop.index }}:checked) .card:not(#skill-{{ forloop.index }}) { display: none; }
+      {% endfor %}
+    }
+  </style>
+  <script defer src="{{ '/assets/js/atlas-orbit.js' | relative_url }}?v={{ site.time | date: "%s" }}"></script>
+  <script defer src="{{ '/assets/js/atlas.js' | relative_url }}?v={{ site.time | date: "%s" }}"></script>
 </head>
 <body>
   <header class="mast"><span>{{ site.name | escape }} / Field notes</span><a href="{{ '/' | relative_url }}">← Back to résumé</a></header>
@@ -23,7 +31,7 @@ permalink: /atlas/
       <p>A guide to my engineering skills, the work behind them, and the tools I use. <a href="#index-title">Browse the index ↓</a></p>
     </div>
     <div class="atlas">
-      <section class="chart" aria-labelledby="chart-title" hidden>
+      <section class="chart" aria-labelledby="chart-title">
         <h2 class="kicker" id="chart-title">Fig. 01 &nbsp;/&nbsp; Spherical projection</h2>
         <div class="plot" role="group" aria-label="Skill nodes">
           <div class="globe" aria-hidden="true">
@@ -34,9 +42,15 @@ permalink: /atlas/
               </g>
             </svg>
           </div>
+          {% for skill in site.data.skills %}
+          <label class="node" style="--angle: {{ forloop.index0 | times: 360.0 | divided_by: forloop.length }}deg" title="{{ skill.title | escape }}">
+            <input type="radio" name="skill" id="pick-{{ forloop.index }}" aria-label="{{ skill.title | escape }}" aria-controls="skill-{{ forloop.index }}" {% if forloop.first %}checked{% endif %}>
+            {{ forloop.index }}
+          </label>
+          {% endfor %}
         </div>
-        <div class="chart-footer"><p>Drag to rotate. Select a node to turn the card.</p>
-          <div class="controls"><button id="west" type="button" aria-label="Rotate globe left">←</button><button id="east" type="button" aria-label="Rotate globe right">→</button></div>
+        <div class="chart-footer"><p>Select a node to turn the card.<span class="orbit-hint" hidden> Drag to rotate.</span></p>
+          <div class="controls orbit-controls" hidden><button id="west" type="button" aria-label="Rotate globe left">←</button><button id="east" type="button" aria-label="Rotate globe right">→</button></div>
         </div>
       </section>
       <section class="index" aria-labelledby="index-title">
