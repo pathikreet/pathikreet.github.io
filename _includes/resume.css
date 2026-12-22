@@ -19,12 +19,12 @@ h3 { text-align: left; font-size: clamp(30px, 4vw, 48px); font-weight: 400; bord
 p, ul { text-align: start; }
 .content li { margin-bottom: .5em; }
 .content li::marker { color: var(--accent); }
-.intro-container .profile-img { width: min(100%, 200px); height: auto; aspect-ratio: 1; object-fit: cover; margin: 0 0 0 auto; box-shadow: none; }
+.intro-container .profile-img { width: min(100%, 200px); height: auto; aspect-ratio: 1; object-fit: cover; margin: 0 auto; box-shadow: none; }
 @media (min-width: 768px) {
   .intro-container .row { display: flex; align-items: center; }
 }
 @media (max-width: 767px) {
-  .intro-container .profile-img { width: 140px; margin-top: 12px; }
+  .intro-container .profile-img { width: 140px; margin-bottom: 12px; }
 }
 @media (max-width: 767px) {
   .header-contianer .header-left, .header-contianer .header-right, .header-right p { text-align: left; }
