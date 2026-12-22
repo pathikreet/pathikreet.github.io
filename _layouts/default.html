@@ -31,6 +31,19 @@
             .index h2 { font-size: 28px; }
             .kicker { font-size: 12px; }
             .chart-footer, .deck-nav { font-size: 14px; }
+            .compact .atlas { padding: 0; }
+            @media (min-width: 42rem) {
+              .compact .atlas { align-items: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+              .chart, .index { display: grid; grid-template-rows: auto 1fr auto; padding: 16px; }
+              .compact .chart { padding: 16px; }
+              .index { background: var(--card); border-radius: 10px; outline: 1px solid var(--line); outline-offset: -1px; }
+              .deck { margin-top: 12px; }
+              .compact .enhanced .deck { padding-bottom: 12px; }
+              .compact .card { border: 0; padding: 0; }
+              .chart-footer, .deck-nav { min-height: 56px; padding-top: 10px; align-items: center; }
+              .chart-footer p { align-self: center; margin: 0; }
+              .deck-nav { border-top: 1px solid var(--line); }
+            }
           </style>
           <div class="compact">{% include atlas-widget.html %}</div>
         </template></div>
