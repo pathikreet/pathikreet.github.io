@@ -1,13 +1,19 @@
 .atlas-orbit {
   cursor: grab;
-  touch-action: pan-y pinch-zoom;
+  touch-action: none;
+  overflow: clip;
   user-select: none;
 }
+
+.chart-footer { flex-wrap: wrap; }
+.chart-footer p { flex: 1 1 10em; }
+.orbit-controls { margin-inline-start: auto; }
 
 .atlas-orbit.orbit-dragging { cursor: grabbing; }
 
 .atlas-orbit .globe {
   pointer-events: none;
+  transform: scale(var(--orbit-zoom, 1));
   background: radial-gradient(circle at var(--orbit-light-x, 35%) var(--orbit-light-y, 30%),
     #518078, #254c4b 51%, #132f32 80%, #395f5d);
 }

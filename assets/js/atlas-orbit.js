@@ -15,6 +15,44 @@
     let aimX = 0;
     let aimY = 0;
     let drag = null;
+    let zoom = 1;
+    let gestureStart = null;
+    const root = plot.getRootNode();
+    function setZoom(value) {
+      zoom = Math.max(.65, Math.min(1.75, value));
+      plot.style.setProperty('--orbit-zoom', zoom);
+      project();
+    }
+    root.getElementById('zoom-in').addEventListener('click', () => setZoom(zoom * 1.15));
+    root.getElementById('zoom-out').addEventListener('click', () => setZoom(zoom / 1.15));
+    plot.addEventListener('wheel', e => {
+      e.preventDefault();
+      if (gestureStart !== null) return;
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? plot.clientHeight : 1;
+      setZoom(zoom * Math.exp(-e.deltaY * unit * (e.ctrlKey ? .01 : .002)));
+    }, { passive: false });
+    // Safari's desktop trackpad uses gesture events rather than Ctrl+wheel.
+    plot.addEventListener('gesturestart', e => { e.preventDefault(); gestureStart = zoom; });
+    plot.addEventListener('gesturechange', e => {
+      e.preventDefault();
+      if (gestureStart !== null) setZoom(gestureStart * e.scale);
+    });
+    plot.addEventListener('gestureend', () => { gestureStart = null; });
+    const distance = touches => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+    let pinch = null;
+    plot.addEventListener('touchstart', e => {
+      if (e.touches.length !== 2) return;
+      e.preventDefault();
+      drag = null;
+      plot.classList.remove('orbit-dragging');
+      pinch = { distance: Math.max(1, distance(e.touches)), zoom };
+    }, { passive: false });
+    plot.addEventListener('touchmove', e => {
+      if (!pinch || e.touches.length !== 2) return;
+      e.preventDefault();
+      if (gestureStart === null) setZoom(pinch.zoom * distance(e.touches) / pinch.distance);
+    }, { passive: false });
+    for (const type of ['touchend', 'touchcancel']) plot.addEventListener(type, () => { pinch = null; });
     plot.classList.add('atlas-orbit');
 
     function project() {
@@ -26,8 +64,8 @@
       for (const { button, angle, radius, y } of nodes) {
         const x = radius * Math.cos(angle + longitude);
         const z = radius * Math.sin(angle + longitude);
-        button.style.left = `${50 + 43 * (x * Math.cos(tilt) - y * Math.sin(tilt))}%`;
-        button.style.top = `${50 + 43 * (x * Math.sin(tilt) + y * Math.cos(tilt))}%`;
+        button.style.left = `${50 + 43 * zoom * (x * Math.cos(tilt) - y * Math.sin(tilt))}%`;
+        button.style.top = `${50 + 43 * zoom * (x * Math.sin(tilt) + y * Math.cos(tilt))}%`;
         button.style.zIndex = Math.round(100 * (1 + z));
         button.classList.toggle('front', z >= 0);
       }
