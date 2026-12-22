@@ -55,7 +55,7 @@ layout: top-middle
 about_content: |
   As a Staff Software Engineer at Walmart Global Tech, I set the technical direction for our distributed build platform. I led its transition from a Java monolith and designed it to reuse idle capacity across build runners before provisioning new machines. That design supported growth from 12,000 to 140,000 daily builds while the fleet grew from 3,800 to 4,000 agents.
 
-  **Collective enterprise intelligence** is the principle behind the agentic AI system I designed and built: a fix discovered by one team should be useful to the next. When a build failure recurs, the system draws on prior fixes and developer feedback from across teams to propose a code change. It generated remediation pull requests for 7,147 of 13,100 tracked builds.
+  **Collective enterprise intelligence** is the principle behind the agentic AI system I designed and built: a fix discovered by one team should be useful to the next. When a build failure recurs, the system draws on prior fixes and developer feedback from across teams to propose a code change. It generated remediation pull requests for 7,147 of 13,100 tracked builds in 8 months since launch.
 
   A principle I’ve carried through 16+ years in cloud-native payments, enterprise integration and developer platforms is to solve shared problems at the platform level. At Walmart, I worked with application and network security teams to move 15,000 CI jobs from team-specific network controls to a common policy with self-service exceptions. That gave security teams one place to enforce policy and application teams a way to handle exceptions without building their own controls.
 

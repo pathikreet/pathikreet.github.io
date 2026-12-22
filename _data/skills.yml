@@ -4,7 +4,7 @@
   tools: Java, ActiveMQ, Java Futures
 - title: Agentic build remediation
   category: Agentic AI
-  evidence: I built a system that extracts failure logs, ranks likely source files and proposes a fix as a pull request. It generated remediation pull requests for 7,147 of 13,100 tracked builds.
+  evidence: I built a system that extracts failure logs, ranks likely source files and proposes a fix as a pull request. It generated remediation pull requests for 7,147 of 13,100 tracked builds in 8 months since launch.
   tools: Python, LangGraph, ReAct
 - title: Retrieval and feedback
   category: Agentic AI
