@@ -1,9 +1,10 @@
 (() => {
   'use strict';
-  const cards = [...document.querySelectorAll('.deck .card')];
+  const root = document.getElementById('atlas-widget')?.shadowRoot || document;
+  const cards = [...root.querySelectorAll('.deck .card')];
   if (!cards.length) return;
-  const plot = document.querySelector('.plot');
-  const position = document.querySelector('#position');
+  const plot = root.querySelector('.plot');
+  const position = root.querySelector('#position');
   let current = 0;
 
   const nodes = Array.from(plot.querySelectorAll('.node'));
@@ -28,21 +29,13 @@
   }
 
   select(Math.max(0, radios.findIndex(radio => radio.checked)));
-  document.querySelector('#previous').addEventListener('click', () => select(current - 1));
-  document.querySelector('#next').addEventListener('click', () => select(current + 1));
-  document.querySelector('.atlas').classList.add('enhanced');
-  document.querySelector('.deck-nav').hidden = false;
+  root.querySelector('#previous').addEventListener('click', () => select(current - 1));
+  root.querySelector('#next').addEventListener('click', () => select(current + 1));
+  root.querySelector('.atlas').classList.add('enhanced');
+  root.querySelector('.deck-nav').hidden = false;
   if (window.initAtlasOrbit) {
     window.initAtlasOrbit(plot, nodes);
-    document.querySelector('.orbit-controls').hidden = false;
-    document.querySelector('.orbit-hint').hidden = false;
+    root.querySelector('.orbit-controls').hidden = false;
+    root.querySelector('.orbit-hint').hidden = false;
   }
 })();
-
-// Only the same-origin résumé embed has a frame to fit. Observe the body,
-// not the viewport, so shrinking the content can shrink the frame too.
-if (document.body.classList.contains('compact') && window.frameElement && window.ResizeObserver) {
-  const fit = () => { window.frameElement.style.height = `${Math.ceil(document.body.getBoundingClientRect().height)}px`; };
-  new ResizeObserver(fit).observe(document.body);
-  fit();
-}

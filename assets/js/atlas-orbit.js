@@ -39,7 +39,7 @@
     }
 
     for (const [id, direction] of [['west', 1], ['east', -1]]) {
-      document.getElementById(id)?.addEventListener('click', () => {
+      plot.getRootNode().getElementById(id)?.addEventListener('click', () => {
         longitude += direction * Math.PI / 8;
         project();
       });
