@@ -1,0 +1,52 @@
+---
+layout: null
+title: Skill Atlas
+permalink: /atlas/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Atlas · {{ site.name | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/atlas.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/atlas.js' | relative_url }}"></script>
+</head>
+<body>
+  <header class="mast"><span>{{ site.name | escape }} / Field notes</span><a href="{{ '/' | relative_url }}">← Back to résumé</a></header>
+  <main>
+    <div class="intro">
+      <p class="kicker">Engineering portfolio &nbsp;/&nbsp; Field guide 01</p>
+      <h1>Skill Atlas<span>.</span></h1>
+      <p>A guide to my engineering skills, the work behind them, and the tools I use. <a href="#index-title">Browse the index ↓</a></p>
+    </div>
+    <div class="atlas">
+      <section class="chart" aria-labelledby="chart-title" hidden>
+        <h2 class="kicker" id="chart-title">Fig. 01 &nbsp;/&nbsp; Spherical projection</h2>
+        <div class="plot" role="group" aria-label="Skill nodes">
+          <div class="globe" aria-hidden="true">
+            <svg viewBox="-100 -100 200 200" focusable="false">
+              <g transform="rotate(-14)">
+                <ellipse rx="33" ry="99"/><ellipse rx="73" ry="99"/>
+                <ellipse rx="99" ry="20"/><ellipse cy="-47" rx="85" ry="16"/><ellipse cy="47" rx="85" ry="16"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="chart-footer"><p>Select a numbered node to read its field note.</p>
+          <div class="controls"><button id="west" type="button" aria-label="Rotate globe left">←</button><button id="east" type="button" aria-label="Rotate globe right">→</button></div>
+        </div>
+      </section>
+      <section class="index" aria-labelledby="index-title">
+        <div class="index-head"><h2 id="index-title" tabindex="-1">Skill index</h2><span class="kicker">{{ site.data.skills | size }} entries</span></div>
+        {% for skill in site.data.skills %}
+        <details id="skill-{{ forloop.index }}">
+          <summary><span class="number">{{ forloop.index }}</span><span class="name"><small>{{ skill.category | escape }}</small><strong>{{ skill.title | escape }}</strong></span></summary>
+          <div class="note"><p>{{ skill.evidence | escape }}</p>{% if skill.tools and skill.tools != empty %}<p><b>Tools</b> {{ skill.tools | escape }}</p>{% endif %}</div>
+        </details>
+        {% else %}<p>No skills have been published yet.</p>{% endfor %}
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,5 +1,5 @@
 # Site
-repository: Git repository where your resume will be hosted, only required if you are hosting on GitHub (eg. sproogen/modern-resume-theme)
+repository: pathikreet/pathikreet.github.io
 # favicon: Directory of your favicon (eg. images/favicon.ico)(optional)
 
 # Content configuration version
@@ -7,7 +7,7 @@ version: 2
 
 # Personal info
 name: Pathikreet Dutta
-title: Staff Software Engineer | AI Platform, DevEx/CI & Agentic Systems | Walmart Global Tech
+title: "Staff Software Engineer | Distributed Systems, Agentic AI & Platform Architecture"
 email: pathikreet.dutta@outlook.com
 email_title: <i class="fas fa-envelope"></i>  
 phone: +91 9007904549
@@ -53,76 +53,104 @@ additional_links:
 about_profile_image: images/my-avatar.png
 layout: top-middle
 about_content: |
-  Staff Software Engineer at Walmart Global Tech with 16+ years of experience designing scalable platforms, cloud-native systems, and intelligent automation.
+  I’m a Staff Software Engineer at Walmart Global Tech. I lead technical direction and delivery across eight engineers on a continuous integration (CI) platform that handles about 140,000 builds a day.
 
-  Currently focused on advanced AI use cases for the CI platform, including autonomous remediation of build failures, collective intelligence stored as validated knowledge vectors in a Vector DB, sophisticated RAG pipelines that mark and reuse proven fixes (avoiding repeated inference costs), CI setup suggestions, and automatic configuration for greenfield projects.
+  Two problems shape my work: how to run builds reliably across thousands of agents, and how to help developers fix the builds that fail. I led the move from a Java monolith to a seven-component distributed platform and built an agentic remediation system that draws on prior fixes and developer feedback.
 
-  Previously Cloud Architect / Technical Architect at Cognizant, where I designed API-first, PCI-compliant Oracle Cloud native solutions in the payment domain that reduced Capex significantly. Strong foundation in integrations, DevOps, and leading technical teams.
-
-  Passionate about agentic systems, context engineering for AI, and building platforms that get smarter and more cost-efficient over time.
+  My 16+ years in engineering also include cloud-native payments at Cognizant and enterprise integration at TCS.
 
 content:
-  - title: Skills
-    layout: text
-    content: |
-      **Technical**
-
-      `AI / Agentic Systems` `RAG` `Vector Databases` `LangGraph` `Python` `Go` `Java` `NodeJS` `Kubernetes` `Docker` `Terraform` `CI/CD` `DevOps` `Microservices` `Serverless` `Cloud (Oracle, Azure, others)` `REST` `Spring Boot` `Git` `YAML` `JSON`
-
-      **Non-Technical**
-
-      `Leadership` `Technical Architecture` `Mentoring` `Cross-functional Collaboration` `Process Improvement` `Estimation` `Stakeholder Management`
   - title: Experience
     layout: list
     content:
       - layout: left
         title: Walmart Global Tech
         sub_title: Staff Software Engineer
-        caption: April 2022 - present
-        link: https://tech.walmart.com/
+        caption: April 2022 - Present
         description: |
-          * Lead advanced AI use cases on the CI platform, including autonomous remediation of build failures that generates fixes and PRs.
-          * Design and operate a collective intelligence system that stores validated fixes as knowledge vectors in a Vector DB; sophisticated RAG pipeline marks vectors as validated based on production signals (e.g., PR merges) and reuses them AS-IS for matching error signatures to avoid inference costs.
-          * Additional AI-in-CI work: suggesting CI setup improvements and automatic CI configuration for greenfield projects.
-          * Focus on context engineering, cost-efficient agentic pipelines, and systems that improve with usage.
+          ##### Agentic AI & Developer Productivity
+
+          - Conceived, architected and built an **agentic CI remediation platform** using LangGraph/ReAct, deterministic log extraction, heuristic causal-file ranking, advisory guidance and Milvus-backed retrieval. Led a three-person squad expanding Maven, Gradle, Docker and TypeScript coverage.
+
+          - Achieved **54.6% build-weighted PR generation** (7,147/13,100 tracked builds) in the year ending 16 December 2026, and 68.2% (1,237/1,815) in the final two weeks of that period.
+
+          - Built collective intelligence covering **1,527 distinct error patterns** with a durable SQL-backed feedback layer with deduplication, atomic claims and expiring leases to retain knowledge and developer feedback beyond sessions, improving cross-team generation of similar-failure fixes using prior successful fixes, avoiding known unsuccessful approaches and reducing fresh LLM inference needs.
+
+          - Linked AI assistants to CI services via 12 OAuth2/RFC 9728-secured MCP tools (~**88K calls/week**), with config investigation, remediation requests, standardized access and compact responses.
+
+          ##### Java Platform Modernization & Distributed Execution
+
+          - Led Java CI **monolith-to-distributed modernization**, decoupling Gateway intake from shared/dedicated tenant runner clusters through durable ActiveMQ queues.
+
+          - Designed concurrent queue consumption using **Java Futures** and thread-safe task factories, targeting up to 20K concurrent builds/runner. Proactively scaled and rebalanced cluster agents across runners.
+
+          - Used Kafka for eventually consistent state propagation; addressed concurrent build-state races by **serializing conflicting database operations** with job/build/branch keys.
+
+          - **Decoupled log retention from execution**: streamed live build logs over HTTP/REST and archived concurrently to Swift object storage, allowing runners to release completed-build state.
+
+          ##### Distributed Systems & Cloud Efficiency
+
+          - Architected proactive multi-cloud VM scaling supporting growth from approximately **12K to 140K builds/day** while the agent fleet grew by only 200, from 3,800 to 4,000, combining resource-class pools, elastic demand buffers and cross-runner reuse.
+
+          - Delivered approximately **50% infrastructure savings** against projected capacity costs through latency-aware cloud selection and reuse before provisioning. Platform P90 build time declined from approximately 32 to 16 minutes during 2022-2026.
+
+          - Led architecture and implementation with one junior engineer across **private cloud, Azure and GCP**, from initial launch in 2023 through phased rollout completion in 2025.
+
+          ##### Cross-Functional Security Architecture
+
+          - Architected CI egress with application and network security, guiding three cross-team engineers to migrate **15,000** of ~50K jobs from per-team controls to centralized enforcement, self-service exceptions and adoption reporting.
+
+          - Integrated CI security policies with ~**20% lower** gate processing time. Embedded security controls through four-level CI secrets and reusable pipeline templates.
+
+          ##### Supply-Chain Evidence & Enterprise Response
+
+          - Architected software supply-chain traceability to help Walmart security teams identify release artifacts containing vulnerable libraries, trace them to source and coordinate targeted remediation. Designed automated **SBOM** generation and signing to replace manual dependency inventories without any changes by application teams, laying the foundation for faster zero-day response.
+
+          ##### Hands-On Engineering & Technical Influence
+
+          - Implemented root-level failure parsing, build-configuration lineage, remediation outcome reconciliation and **SQL work reduction**. Delivered AI-assisted persistence fixes moving blocking vector-database operations off the event loop and guarding process-local writes.
+
+          - Raised reliability through **accepted code-review changes**: bounded worker restarts, failure-aware credential migration and guarded multi-pod updates. Established stage-readiness practices across 20+ releases; used API contracts and evaluation hooks to constrain change risk.
+
+          - Architected large-log delivery supporting files up to **1.2 GB**, approximately 15K downloads/day and 80K accesses/day. Led five engineers delivering job/team analytics across aggregation, organizational metadata, APIs and dashboards.
       - layout: left
         title: Cognizant Technology Solutions
-        sub_title: Technical Architect / Cloud Architect
+        sub_title: Cloud Solutions Architect
         caption: June 2019 - April 2022
-        link: https://www.cognizant.com/
         description: |
-          * Conceptualized, designed, and built a secure, scalable, data-agnostic, fully pluggable product in the payment domain on Oracle Cloud as a cloud-native solution.
-          * Created API strategy & guidelines to securely develop the product and address stakeholder security concerns on public cloud, contributing to significant Capex savings.
-          * Designed PCI, WCAG/ADA compliant architectures focused on PaaS, network topology, deployment strategies (multi-tenant, HA, DR), security models, API specifications, and data models.
-          * Developed Infrastructure-as-Code pipelines (including Wercker) for automated provisioning, trained teams, and drove incorporation of emerging technologies.
+          - Led a 15-member team building a cloud-native payments product on OCI, delivering **62% capital-expenditure savings** while meeting PCI DSS and WCAG/ADA accessibility requirements.
+
+          - Designed a metadata-driven product with **pluggable APIs** to onboard consumers and providers without rebuilding the core; owned data models and backward-compatible releases.
+
+          - Defined secure multi-tenant deployments and CI/CD for availability and **disaster recovery**; aligned partners on trade-offs and automated log and incident analysis.
       - layout: left
         title: Tata Consultancy Services
-        sub_title: Technical Lead
+        sub_title: Assistant Consultant
         caption: March 2013 - June 2019
-        link: https://www.tcs.com/
         description: |
-          * Effectively communicates ideas, findings, and progress – both verbal and written – to internal stakeholders, government sponsors, and trusted partners.
-          * Responsible for establishing Quality Gates to achieve earlier detection of software defects.
-          * Responsible for Code Quality, support and maintenance of all Integrations Systems.
-          * Responsible for designing new Middleware and Integration processes on Oracle FMW Stack.
-          * Plan and implement Process Improvements over time.
-          * Generate repeat business through aggressive POCs and advanced new age Digital technologies.
-          * Responsible for creating new base / ground for Digital transformation of customers.
-          * Responsible for a team of 15 resources across technologies and grooming them towards full stack developers in line with the DevOps model.
-          * Creating a landscape to incorporate the new age technologies along with the matured tech stacks.
-      - layout: top-left
+          - Led a 15-person team across India and Mexico to connect HR systems through a reusable Spring-based integration framework, delivering **30% annual cost savings**.
+
+          - Delivered a $2.6M hybrid enterprise application with 7% effort savings; created shared auditing and error-handling services that reduced effort **15% per project**.
+
+          - Improved API responsiveness to **sub-second** levels through platform tuning; introduced quality gates for earlier defect detection and coached engineers toward full-stack/DevOps delivery.
+      - layout: left
         title: Infosys
-        sub_title: Senior System Engineer
+        sub_title: Senior Systems Engineer
         caption: February 2010 - February 2013
-        link: https://www.infosys.com/
         description: |
-          * Developed an application that allows an organization to scan and record vulnerabilities in its application’s(one or many).
-          * Implemented custom worklist architecture with Pure Java coding semantics.
-          * Enhanced the system into a Vulnerability Management System that mitigates business’s time and resources in locating and remediating vulnerabilities in its applications.
-          * Implemented Business Rules Management System for the application using DROOLS.
-          * Created a security mechanism to avoid data manipulation between the loosely coupled server side(Java/J2EE) and front end technologies(Adobe Flex).
-          * Custom mechanism mitigated the risk of manipulating the request and response using interceptor tools like BURP.
-          * Wrote build scripts in ANT to generate EAR files and deploy into application servers.
+          - Built **vulnerability-management workflows** to help organizations locate and remediate application weaknesses, with configurable business rules using DROOLS.
+
+          - Protected Java/front-end **request/response integrity** and automated Ant deployments.
+  - title: Technical Skills
+    layout: text
+    content: |
+      **Distributed systems:** Java, Spring Boot, ActiveMQ, Kafka, Java Futures, gRPC, REST/OpenAPI, SQL and Swift object storage.
+
+      **Agentic AI:** Python, FastAPI, LangGraph, ReAct, retrieval-augmented generation, Milvus and MCP.
+
+      **Cloud and developer platforms:** Azure, GCP, OCI, Kubernetes, Docker, Terraform, CI/CD, TypeScript, Go and Node.js.
+
+      **Security and observability:** CycloneDX/SBOM, OAuth2, GitHub Apps, Prometheus and Grafana.
   - title: Education
     layout: list
     content:
@@ -130,9 +158,15 @@ content:
         title: Siliguri Institute Of Technology
         sub_title: B.Tech (IT)
         caption: 2005 - 2009
+  - title: Publications & Recognition
+    layout: text
+    content: |
+      Published [three articles on serverless Oracle Functions and OAuth2 API security](https://pathikreet-dutta.medium.com/) in 2021. Recognition includes Walmart Excellence Awards (2025 and 2026), a Bravo Award (2023) and a platform-team Tech FWD Award (2025).
   - title: Professional Certifications
     layout: text
     content: |
+      OCI Architect Professional (earned 2020) · Six Sigma Green Belt (earned 2015)
+
       <div data-iframe-width="225" data-iframe-height="405" data-share-badge-id="9ca9ced6-f2cb-43e5-9c60-dd7fa2a11974" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
       <div data-iframe-width="225" data-iframe-height="405" data-share-badge-id="909e9315-525f-4461-98dd-6daa020e6040" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
       <div data-iframe-width="225" data-iframe-height="405" data-share-badge-id="7c563b8a-e299-48d4-9d7e-f208895fac27" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>

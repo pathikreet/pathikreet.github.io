@@ -1,0 +1,32 @@
+- title: Distributed Java execution
+  category: Distributed systems
+  evidence: I separated build intake from execution using durable queues. Java Futures let runners consume work concurrently, while shared and dedicated runner clusters supported different tenant needs.
+  tools: Java, ActiveMQ, Java Futures
+- title: Agentic build remediation
+  category: Agentic AI
+  evidence: I built a system that extracts failure logs, ranks likely source files and proposes a fix as a pull request. It generated PRs for 7,147 of 13,100 tracked builds in the year ending 16 December 2026.
+  tools: Python, LangGraph, ReAct
+- title: Retrieval and feedback
+  category: Agentic AI
+  evidence: Across 1,527 distinct error patterns, the platform retrieves earlier fixes and retains developer feedback between sessions. It can reuse successful approaches and avoid repeating unsuccessful ones.
+  tools: Milvus, SQL, retrieval-augmented generation
+- title: Eventual consistency
+  category: Distributed systems
+  evidence: Build dispatch and state updates solve different problems. I used durable queues for dispatch and Kafka for state propagation, serializing conflicting database writes by job, build and branch.
+  tools: Kafka, ActiveMQ, SQL
+- title: Multi-cloud capacity
+  category: Platform architecture
+  evidence: I designed scaling that reuses agents across runners before provisioning new ones. As daily volume grew from about 12,000 to 140,000 builds, the fleet grew from 3,800 to 4,000 agents.
+  tools: Private cloud, Azure, GCP
+- title: AI tool integration
+  category: Developer platforms
+  evidence: I connected AI assistants to CI through 12 secured tools. They let developers investigate configuration and request remediation through a common interface handling about 88,000 calls a week.
+  tools: Model Context Protocol, OAuth2, RFC 9728
+- title: Software supply-chain evidence
+  category: Security architecture
+  evidence: I designed automatic generation and signing of software bills of materials so security teams could trace a vulnerable library from a release artifact back to source, without asking application teams to change their builds.
+  tools: CycloneDX, SBOM, CI/CD
+- title: Cloud-native payments
+  category: Cloud architecture
+  evidence: At Cognizant I led a 15-person team building a payments product on Oracle Cloud. Pluggable APIs let new providers connect without rebuilding the core, and the product delivered 62% capital-expenditure savings.
+  tools: OCI, multi-tenant APIs, CI/CD
