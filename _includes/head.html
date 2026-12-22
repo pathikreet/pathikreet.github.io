@@ -7,8 +7,10 @@
   {%- seo title=false -%}
 
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/field-guide.css' | relative_url }}">
-  <link rel="stylesheet" media="screen" href="{{ '/assets/resume.css' | relative_url }}">
+  <style media="screen">
+    {% include field-guide.css %}
+    {% include resume.css %}
+  </style>
   <link rel="shortcut icon" type="image/x-icon" href="{{ site.favicon | default: '/assets/favicon.ico' | relative_url }}">
 
   {%- if jekyll.environment == 'production' and site.google_analytics -%}

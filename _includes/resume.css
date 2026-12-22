@@ -1,4 +1,5 @@
 /* Screen-only companion to the printable résumé theme. */
+html { color-scheme: light; background: var(--paper); }
 body { background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
 .container, .field-mast { width: min(92%, 1216px); margin-inline: auto; }
 .field-mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6em; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
@@ -6,6 +7,8 @@ a, .field-mast a { color: var(--ink); text-decoration: underline; text-underline
 a:hover { color: var(--accent); }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .header-contianer { padding-block: clamp(20px, 4vw, 56px); }
+.field-label { font: 600 12px/1.55 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 12px; }
+.field-period { color: var(--accent); }
 h1, h3, h4 { font-family: var(--display); color: var(--ink); }
 h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 400; line-height: 1.02; letter-spacing: -.055em; }
 h2 { margin-top: 12px; font: 500 clamp(17px, 2vw, 24px)/1.4 system-ui, sans-serif; }
