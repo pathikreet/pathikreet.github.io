@@ -55,7 +55,7 @@ layout: top-middle
 about_content: |
   As a Staff Software Engineer at Walmart Global Tech, I set the technical direction for our distributed build platform. I led its transition from a Java monolith and designed it to reuse idle capacity across build runners before provisioning new machines. That design supported growth from 12,000 to 140,000 daily builds while the fleet grew from 3,800 to 4,000 agents.
 
-  **Collective enterprise intelligence** is the principle behind the agentic AI system I designed and built: a fix discovered by one team should be useful to the next. When a build failure recurs, the system draws on prior fixes and developer feedback from across teams to propose a code change. From its May 2026 launch through December, it generated remediation pull requests for 7,147 of 13,100 tracked builds.
+  **Collective enterprise intelligence** is the principle behind the agentic AI system I designed and built: a fix discovered by one team should be useful to the next. When a build failure recurs, the system draws on prior fixes and developer feedback from across teams to propose a code change. It generated remediation pull requests for 7,147 of 13,100 tracked builds.
 
   A principle I’ve carried through 16+ years in cloud-native payments, enterprise integration and developer platforms is to solve shared problems at the platform level. At Walmart, I worked with application and network security teams to move 15,000 CI jobs from team-specific network controls to a common policy with self-service exceptions. That gave security teams one place to enforce policy and application teams a way to handle exceptions without building their own controls.
 
@@ -72,7 +72,7 @@ content:
 
           - Conceived, architected and built an **agentic CI remediation platform** using LangGraph/ReAct, deterministic log extraction, heuristic causal-file ranking, advisory guidance and Milvus-backed retrieval. Led a three-person squad expanding Maven, Gradle, Docker and TypeScript coverage.
 
-          - Achieved **54.6% build-weighted PR generation** (7,147/13,100 tracked builds) across eight calendar months (May–December 2026), and 68.2% (1,237/1,815) in the final two weeks of that period.
+          - Generated remediation pull requests for **54.6% of tracked builds** (7,147 of 13,100).
 
           - Built collective intelligence covering **1,527 distinct error patterns** with a durable SQL-backed feedback layer with deduplication, atomic claims and expiring leases to retain knowledge and developer feedback beyond sessions, improving cross-team generation of similar-failure fixes using prior successful fixes, avoiding known unsuccessful approaches and reducing fresh LLM inference needs.
 
@@ -92,9 +92,9 @@ content:
 
           - Architected proactive multi-cloud VM scaling supporting growth from approximately **12K to 140K builds/day** while the agent fleet grew by only 200, from 3,800 to 4,000, combining resource-class pools, elastic demand buffers and cross-runner reuse.
 
-          - Delivered approximately **50% infrastructure savings** against projected capacity costs through latency-aware cloud selection and reuse before provisioning. Platform P90 build time declined from approximately 32 to 16 minutes during 2022-2026.
+          - Delivered approximately **50% infrastructure savings** against projected capacity costs through latency-aware cloud selection and reuse before provisioning. Platform P90 build time declined from approximately 32 to 16 minutes.
 
-          - Led architecture and implementation with one junior engineer across **private cloud, Azure and GCP**, from initial launch in 2023 through phased rollout completion in 2025.
+          - Led architecture and implementation with one junior engineer across **private cloud, Azure and GCP**, from initial launch through full rollout.
 
           ##### Cross-Functional Security Architecture
 
