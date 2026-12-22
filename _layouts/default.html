@@ -5,6 +5,7 @@
 
 <body class="{% if site.darkmode == true and site.darkmode != 'never' %}dark{% endif %}">
 
+  <nav class="field-mast no-print" aria-label="Portfolio views"><span>{{ site.name | escape }} / Résumé</span><a href="{{ '/atlas/' | relative_url }}">Explore Skill Atlas →</a></nav>
   {%- include header.html -%}
 
   <main class="page-content" aria-label="Content">

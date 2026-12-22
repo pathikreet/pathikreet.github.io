@@ -1,0 +1,24 @@
+/* Screen-only companion to the printable résumé theme. */
+body { background: var(--paper); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+.container, .field-mast { width: min(92%, 1216px); margin-inline: auto; }
+.field-mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6em; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+a, .field-mast a { color: var(--ink); text-decoration: underline; text-underline-offset: .22em; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.header-contianer { padding-block: clamp(20px, 4vw, 56px); }
+h1, h3, h4 { font-family: var(--display); color: var(--ink); }
+h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 400; line-height: 1.02; letter-spacing: -.055em; }
+h2 { margin-top: 12px; font: 500 clamp(17px, 2vw, 24px)/1.4 system-ui, sans-serif; }
+h3 { text-align: left; font-size: clamp(30px, 4vw, 48px); font-weight: 400; border-bottom: 1px solid var(--line); letter-spacing: -.035em; margin-bottom: 20px; }
+.layout, .intro-container .row, .text-container .row { margin: 18px 0; padding: clamp(16px, 2.3vw, 32px); border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+.layout .details h4 { font-weight: 400; }
+.content h5 { font: 600 13px/1.5 ui-monospace, monospace; letter-spacing: .055em; text-transform: uppercase; color: var(--accent); margin: 18px 0 8px; }
+p, ul { text-align: start; }
+.content li { margin-bottom: .5em; }
+.content li::marker { color: var(--accent); }
+.profile-img { max-width: 100%; background-repeat: no-repeat; box-shadow: none; }
+@media (max-width: 767px) {
+  .header-contianer .header-left, .header-contianer .header-right, .header-right p { text-align: left; }
+  .layout, .intro-container .row, .text-container .row { padding: 14px 2px; }
+  .layout .content { min-width: 0; overflow-wrap: anywhere; }
+}
