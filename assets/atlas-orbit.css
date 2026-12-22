@@ -1,0 +1,15 @@
+.atlas-orbit {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.atlas-orbit.orbit-dragging { cursor: grabbing; }
+
+.atlas-orbit .globe {
+  pointer-events: none;
+  background: radial-gradient(circle at var(--orbit-light-x, 35%) var(--orbit-light-y, 30%),
+    #518078, #254c4b 51%, #132f32 80%, #395f5d);
+}
+
+.atlas-orbit .globe svg { transform: rotate(var(--orbit-roll, 0deg)); }

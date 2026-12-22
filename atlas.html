@@ -10,6 +10,8 @@ permalink: /atlas/
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Skill Atlas · {{ site.name | escape }}</title>
   <link rel="stylesheet" href="{{ '/assets/atlas.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/atlas-orbit.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/atlas-orbit.js' | relative_url }}"></script>
   <script defer src="{{ '/assets/js/atlas.js' | relative_url }}"></script>
 </head>
 <body>
@@ -33,18 +35,22 @@ permalink: /atlas/
             </svg>
           </div>
         </div>
-        <div class="chart-footer"><p>Select a numbered node to read its field note.</p>
+        <div class="chart-footer"><p>Drag to rotate. Select a node to turn the card.</p>
           <div class="controls"><button id="west" type="button" aria-label="Rotate globe left">←</button><button id="east" type="button" aria-label="Rotate globe right">→</button></div>
         </div>
       </section>
       <section class="index" aria-labelledby="index-title">
-        <div class="index-head"><h2 id="index-title" tabindex="-1">Skill index</h2><span class="kicker">{{ site.data.skills | size }} entries</span></div>
+        <div class="index-head"><h2 id="index-title" tabindex="-1">Skill index</h2><span class="kicker" id="position" role="status" aria-atomic="true">{{ site.data.skills | size }} entries</span></div>
+        <div class="deck">
         {% for skill in site.data.skills %}
-        <details id="skill-{{ forloop.index }}">
-          <summary><span class="number">{{ forloop.index }}</span><span class="name"><small>{{ skill.category | escape }}</small><strong>{{ skill.title | escape }}</strong></span></summary>
+        <article class="card" id="skill-{{ forloop.index }}">
+          <p class="kicker">Field note {{ forloop.index }} / {{ skill.category | escape }}</p>
+          <h3>{{ skill.title | escape }}</h3>
           <div class="note"><p>{{ skill.evidence | escape }}</p>{% if skill.tools and skill.tools != empty %}<p><b>Tools</b> {{ skill.tools | escape }}</p>{% endif %}</div>
-        </details>
+        </article>
         {% else %}<p>No skills have been published yet.</p>{% endfor %}
+        </div>
+        <div class="deck-nav controls" hidden><button type="button" id="previous" aria-label="Previous skill">←</button><span>Browse field notes</span><button type="button" id="next" aria-label="Next skill">→</button></div>
       </section>
     </div>
   </main>

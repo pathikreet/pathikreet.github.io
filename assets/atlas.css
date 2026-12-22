@@ -48,17 +48,42 @@ h1 span { color: var(--accent); }
 .index { min-width: 0; overflow-wrap: anywhere; }
 .index-head { padding-bottom: .75rem; border-bottom: 2px solid var(--ink); }
 .index h2 { font-size: 2rem; letter-spacing: -.04em; }
-details { border-bottom: 1px solid var(--line); }
-summary { list-style: none; padding: .95rem .35rem; display: flex; gap: 1rem; align-items: center; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: '+'; margin-left: auto; font-size: 1.25rem; }
-details[open] summary::after { content: '−'; }
-summary:hover, details[open] { background: #e9ede3; }
-.number { font-size: .8rem; min-width: 1.7rem; text-align: center; color: var(--accent); }
-.name small { display: block; color: #495c55; }
-.note { padding: 0 1rem .6rem 3.05rem; }
-.note p { margin: 0 0 .75rem; white-space: pre-line; }
-.note b { color: #48584d; }
-@media (min-width: 50rem) {
+[hidden] { display: none !important; }
+.deck { margin-top: 1rem; }
+.card {
+  padding: clamp(1rem, 3vw, 2rem); margin-bottom: 1rem; border-radius: .85rem;
+  background: #fffcf2; border: 1px solid #9fae9e; box-shadow: 0 .4rem 1rem #193b320d;
+}
+.card .kicker { color: var(--accent); margin: 0; }
+.card h3 { font: normal clamp(1.55rem, 3vw, 2.7rem)/1.05 Georgia, serif; margin: .65rem 0 1rem; }
+.note p:last-child { margin-bottom: 0; }
+.enhanced .deck { display: grid; isolation: isolate; padding-bottom: 1.5rem; }
+/* The tallest note sizes the common grid cell. Changing selection never reflows the page. */
+.enhanced .card {
+  grid-area: 1 / 1; margin: 0; transform-origin: center bottom;
+  transform: translateY(calc(var(--depth) * .65rem)) scale(calc(1 - var(--depth) * .045));
+  transition: transform .38s cubic-bezier(.2,.8,.25,1), opacity .25s;
+}
+.card[aria-hidden="true"] { pointer-events: none; background: #d9e1d4; }
+.card.buried { opacity: 0; }
+.card[aria-hidden="false"] { animation: deal-in .4s cubic-bezier(.2,.8,.25,1); }
+@keyframes deal-in {
+  from { opacity: .25; transform: translate(.7rem, .7rem) rotate(2deg) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+.deck-nav { justify-content: flex-end; font-size: .9rem; }
+.deck-nav button:hover { background: #d9e1d4; }
+@media (min-width: 42rem) {
   .atlas.enhanced { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+@media (max-width: 41.99rem) {
+  .intro { margin: 1rem 0; }
+  .intro p { margin: .4rem 0; }
+  .plot { width: min(100%, 13.5rem); }
+  .atlas { gap: .75rem; }
+  .chart-footer p { margin: .3rem 0; }
+  .index-head { padding-bottom: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enhanced .card { transition: none; animation: none; }
 }
