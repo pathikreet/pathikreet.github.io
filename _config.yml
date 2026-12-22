@@ -53,11 +53,11 @@ additional_links:
 about_profile_image: images/my-avatar.png
 layout: top-middle
 about_content: |
-  I’m a Staff Software Engineer at Walmart Global Tech. I lead technical direction and delivery across eight engineers on a continuous integration (CI) platform that handles about 140,000 builds a day.
+  As a Staff Software Engineer at Walmart Global Tech, I set the technical direction for our distributed build platform. I led its transition from a Java monolith and designed it to reuse idle capacity across build runners before provisioning new machines. That design supported growth from 12,000 to 140,000 daily builds while the fleet grew from 3,800 to 4,000 agents.
 
-  Two problems shape my work: how to run builds reliably across thousands of agents, and how to help developers fix the builds that fail. I led the move from a Java monolith to a seven-component distributed platform and built an agentic remediation system that draws on prior fixes and developer feedback.
+  I also designed and built an agentic AI system around a simple idea: a fix discovered by one team should be useful to the next. The system draws on prior fixes and developer feedback to propose code changes for recurring build failures. In the year ending 16 December 2026, it generated remediation pull requests for 7,147 of 13,100 tracked builds.
 
-  My 16+ years in engineering also include cloud-native payments at Cognizant and enterprise integration at TCS.
+  A principle I’ve carried through 16+ years in cloud-native payments, enterprise integration and developer platforms is to solve shared problems at the platform level. At Walmart, I worked with application and network security teams to move 15,000 CI jobs from team-specific network controls to a common policy with self-service exceptions. That gave security teams one place to enforce policy and application teams a way to handle exceptions without building their own controls.
 
 content:
   - title: Experience
