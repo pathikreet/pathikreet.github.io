@@ -38,3 +38,11 @@
     document.querySelector('.orbit-hint').hidden = false;
   }
 })();
+
+// Only the same-origin résumé embed has a frame to fit. Observe the body,
+// not the viewport, so shrinking the content can shrink the frame too.
+if (document.body.classList.contains('compact') && window.frameElement && window.ResizeObserver) {
+  const fit = () => { window.frameElement.style.height = `${Math.ceil(document.body.getBoundingClientRect().height)}px`; };
+  new ResizeObserver(fit).observe(document.body);
+  fit();
+}

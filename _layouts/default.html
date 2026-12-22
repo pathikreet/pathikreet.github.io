@@ -5,7 +5,7 @@
 
 <body class="{% if site.darkmode == true and site.darkmode != 'never' %}dark{% endif %}">
 
-  <nav class="field-mast no-print" aria-label="Portfolio views"><span>{{ site.name | escape }} / Résumé</span><a href="{{ '/atlas/' | relative_url }}">Explore Skill Atlas →</a></nav>
+  <nav class="field-mast no-print" aria-label="Portfolio views"><span>{{ site.name | escape }} / Résumé</span><a href="#skill-atlas">Explore Skill Atlas ↓</a></nav>
   {%- include header.html -%}
 
   <main class="page-content" aria-label="Content">
@@ -16,6 +16,12 @@
       {%- endif -%}
 
       {%- include about.html -%}
+
+      <section class="container no-print" id="skill-atlas" aria-labelledby="atlas-title">
+        <h3 id="atlas-title">Skill Atlas</h3>
+        <p>Select a point on the globe to explore the work behind each skill, or <a href="{{ '/atlas/' | relative_url }}">open the full-size Atlas</a>.</p>
+        <iframe class="atlas-frame" title="Interactive skill globe and field notes" loading="lazy" src="{{ '/atlas/embed/' | relative_url }}"></iframe>
+      </section>
 
       {%- if site.version == 2 -%}
         {% for section in site.content %}

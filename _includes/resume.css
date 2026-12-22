@@ -25,3 +25,5 @@ p, ul { text-align: start; }
   .layout, .intro-container .row, .text-container .row { padding: 14px 2px; }
   .layout .content { min-width: 0; overflow-wrap: anywhere; }
 }
+.atlas-frame { display: block; width: 100%; height: 440px; border: 0; }
+@media (max-width: 800px) { .atlas-frame { height: 780px; } }

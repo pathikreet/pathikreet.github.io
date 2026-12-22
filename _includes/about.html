@@ -8,9 +8,6 @@
     {%- endif -%}
     <div class="{{ 'col-xs-12 ' }}{%- if site.about_profile_image -%}col-sm-8 col-md-9 col-print-12{%- endif -%}">
       {{ site.about_content | strip | markdownify }}
-      {% if site.data.skills %}
-        <p class="no-print"><a href="{{ '/atlas/' | relative_url }}"><strong>Explore my interactive Skill Atlas →</strong></a></p>
-      {% endif %}
     </div>
   </div>
 </div>

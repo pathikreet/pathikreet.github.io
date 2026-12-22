@@ -93,3 +93,9 @@ h1 span { color: var(--accent); }
   left: calc(50% + 35% * sin(var(--angle)));
   top: calc(50% - 36% * cos(var(--angle)));
 }
+
+/* The résumé supplies the heading and surrounding page margins. */
+body.compact { width: 100%; }
+.compact .atlas { margin: 0; padding: 4px; }
+.compact .plot { max-width: 17rem; }
+.compact .chart, .compact .card { padding: 1rem; }
