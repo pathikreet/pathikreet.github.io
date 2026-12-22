@@ -8,7 +8,6 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .header-contianer { margin-top: 0; padding-block: clamp(12px, 1.5vw, 22px) 4px; }
 .header-left { margin-top: 0; }
 .intro-container { margin-top: 12px; }
-.field-label { font: 600 12px/1.55 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 12px; }
 .field-period { color: var(--accent); }
 h1, h3, h4 { font-family: var(--display); color: var(--ink); }
 h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 400; line-height: 1.02; letter-spacing: -.055em; }
